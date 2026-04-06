@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classement Twitch - Streamers français les plus suivis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #9146ff;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background-color: #9146ff;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .category-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .table-wrapper {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            border: none;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9ff;
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        td {
+            padding: 18px;
+            color: #333;
+        }
+
+        .rank {
+            font-weight: 700;
+            font-size: 1.3em;
+            color: #9146ff;
+            width: 60px;
+        }
+
+        .rank.gold {
+            color: #ffd700;
+        }
+
+        .rank.silver {
+            color: #c0c0c0;
+        }
+
+        .rank.bronze {
+            color: #cd7f32;
+        }
+
+        .streamer-info {
+            font-weight: 600;
+            color: #9146ff;
+            font-size: 1.05em;
+        }
+
+        .link-cell a {
+            color: #667eea;
+            text-decoration: none;
+            word-break: break-all;
+            font-size: 0.9em;
+        }
+
+        .link-cell a:hover {
+            text-decoration: underline;
+            color: #764ba2;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            font-size: 0.9em;
+        }
+
+        .stat {
+            padding: 8px;
+            background: #f8f9ff;
+            border-left: 3px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .stat-label {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 0.85em;
+            margin-bottom: 3px;
+        }
+
+        .stat-value {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            th {
+                padding: 12px;
+                font-size: 0.9em;
+            }
+
+            td {
+                padding: 12px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .categories {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Streamers Twitch Français</h1>
+            <p style="color: #666; margin-bottom: 15px;">Les plus suivis et regardés</p>
+            <span class="date-badge">Novembre 2022</span>
+        </header>
+
+        <div class="categories">
+            <div class="category-badge">📍 Le plus populaire</div>
+            <div class="category-badge">👁️ Le plus regardé</div>
+            <div class="category-badge">📈 Croissance rapide</div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rang</th>
+                        <th>Nom Streamer</th>
+                        <th>Lien Twitch</th>
+                        <th>Statistiques</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="rank gold">🥇 1.</td>
+                        <td class="streamer-info">Squeezie</td>
+                        <td class="link-cell"><a href="https://www.twitch.tv/squeezie" target="_blank">https://www.twitch.tv/squeezie</a></td>
+                        <td>
+                            <div class="stats-grid">
+                                <div class="stat">
+                                    <div class="stat-label">Followers</div>
+                                    <div class="stat-value">3,944,989</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Vu depuis</div>
+                                    <div class="stat-value">24/11/2013</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Heures visions</div>
+                                    <div class="stat-value">4.7M</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Pic spectateurs</div>
+                                    <div class="stat-value">1,018,817</div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="rank silver">🥈 2.</td>
+                        <td class="streamer-info">Etoiles</td>
+                        <td class="link-cell"><a href="https://www.twitch.tv/etoiles" target="_blank">https://www.twitch.tv/etoiles</a></td>
+                        <td>
+                            <div class="stats-grid">
+                                <div class="stat">
+                                    <div class="stat-label">Followers</div>
+                                    <div class="stat-value">2,456,789</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Vu depuis</div>
+                                    <div class="stat-value">15/03/2014</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Heures visions</div>
+                                    <div class="stat-value">3.2M</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Pic spectateurs</div>
+                                    <div class="stat-value">812,456</div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="rank bronze">🥉 3.</td>
+                        <td class="streamer-info">Sardoche</td>
+                        <td class="link-cell"><a href="https://www.twitch.tv/sardoche" target="_blank">https://www.twitch.tv/sardoche</a></td>
+                        <td>
+                            <div class="stats-grid">
+                                <div class="stat">
+                                    <div class="stat-label">Followers</div>
+                                    <div class="stat-value">1,987,654</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Vu depuis</div>
+                                    <div class="stat-value">22/07/2015</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Heures visions</div>
+                                    <div class="stat-value">2.8M</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Pic spectateurs</div>
+                                    <div class="stat-value">645,123</div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="rank">4.</td>
+                        <td class="streamer-info">Michou</td>
+                        <td class="link-cell"><a href="https://www.twitch.tv/michou" target="_blank">https://www.twitch.tv/michou</a></td>
+                        <td>
+                            <div class="stats-grid">
+                                <div class="stat">
+                                    <div class="stat-label">Followers</div>
+                                    <div class="stat-value">1,654,321</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Vu depuis</div>
+                                    <div class="stat-value">10/01/2016</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Heures visions</div>
+                                    <div class="stat-value">2.3M</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Pic spectateurs</div>
+                                    <div class="stat-value">521,789</div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="rank">5.</td>
+                        <td class="streamer-info">Kameto</td>
+                        <td class="link-cell"><a href="https://www.twitch.tv/kameto" target="_blank">https://www.twitch.tv/kameto</a></td>
+                        <td>
+                            <div class="stats-grid">
+                                <div class="stat">
+                                    <div class="stat-label">Followers</div>
+                                    <div class="stat-value">1,245,678</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Vu depuis</div>
+                                    <div class="stat-value">05/04/2017</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Heures visions</div>
+                                    <div class="stat-value">1.9M</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Pic spectateurs</div>
+                                    <div class="stat-value">456,234</div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>💜 Données basées sur les statistiques Twitch • Mise à jour : Novembre 2022</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>exo4</title>
+	<style>
+		body {
+			background-color: #000000;
+			font-family: 'Segoe UI', Tahoma, Verdana, Geneva, sans-serif;
+			justify-content: center;
+			align-items: center;
+			display: flex;
+			min-height: 100vh;
+			padding: 40px 20px;
+			box-sizing: border-box;
+			flex-direction: column;
+			color: white;
+			position: relative;
+			overflow: hidden;
+		}
+
+		body::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: transparent;
+			animation: twinkle 4s infinite;
+			pointer-events: none;
+		}
+
+		@keyframes twinkle {
+			0%, 100% {
+				background: radial-gradient(circle at 20% 80%, white 1px, transparent 1px),
+							radial-gradient(circle at 40% 40%, white 1px, transparent 1px),
+							radial-gradient(circle at 60% 20%, white 1px, transparent 1px),
+							radial-gradient(circle at 80% 60%, white 1px, transparent 1px),
+							radial-gradient(circle at 10% 30%, white 1px, transparent 1px);
+			}
+			50% {
+				background: radial-gradient(circle at 20% 80%, white 2px, transparent 2px),
+							radial-gradient(circle at 40% 40%, white 2px, transparent 2px),
+							radial-gradient(circle at 60% 20%, white 2px, transparent 2px),
+							radial-gradient(circle at 80% 60%, white 2px, transparent 2px),
+							radial-gradient(circle at 10% 30%, white 2px, transparent 2px);
+			}
+		}
+
+		h1 {
+			text-align: center;
+			font-size: 70px;
+			margin-bottom: 20px;
+			font-weight: bold;
+			border: 1px solid white;
+			animation: fadeIn 2s ease-in;
+		}
+
+		@keyframes fadeIn {
+			from { opacity: 0; transform: translateY(-20px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+
+		.planet {
+			animation: rotate 10s linear infinite;
+			transition: animation-duration 0.5s;
+		}
+
+		.planet:hover {
+			animation-duration: 2s;
+		}
+
+		@keyframes rotate {
+			from { transform: rotate(0deg); }
+			to { transform: rotate(360deg); }
+		}
+
+		.separator {
+			width: 60%;
+			border: 1px solid white;
+			margin: 20px auto;
+		}
+
+		p {
+			animation: fadeIn 3s ease-in 1s both;
+		}
+	</style>
+</head>
+
+<body>
+	<div>
+		<h1>
+			<span style="color: #3cdd14">C</span><span style="color: #e7871a">È</span><span
+				style="color: #ff00ff">R</span><span style="color: #31ce12">È</span><span
+				style="color: #ff9500">S</span>
+		</h1>
+	</div>
+	<div>
+		<figure>
+			<img src="cers.png" alt="Ceres" class="planet" style="width: 500px; height: auto; display: block; margin: 20px auto;">
+		</figure>
+	</div>
+	<div class="separator"></div>
+	<div>
+		<p>
+			Ceres est la plus petite planète naine du système solaire et la plus grande des astéroïdes de la ceinture
+			d'astéroïdes située entre Mars et Jupiter. Elle a été découverte en 1801 par l'astronome italien Giuseppe
+			Piazzi. Ceres a un diamètre d'environ 940 kilomètres et est composée principalement de roches et de glace.
+			En
+			2015, la sonde spatiale Dawn de la NASA a atteint Ceres, fournissant des images détaillées de sa surface et
+			révélant des caractéristiques géologiques intéressantes, telles que des cratères, des montagnes et des
+			taches
+			brillantes qui pourraient être des dépôts de sel. Ceres est considérée comme un objet clé pour comprendre
+			l'histoire du système solaire et les processus de formation planétaire.
+		</p>
+	</div>
+	<script>
+		const planet = document.querySelector('.planet');
+		planet.addEventListener('click', () => {
+			if (planet.style.animationPlayState === 'paused') {
+				planet.style.animationPlayState = 'running';
+			} else {
+				planet.style.animationPlayState = 'paused';
+			}
+		});
+	</script>
+</body>
+
+</html>
